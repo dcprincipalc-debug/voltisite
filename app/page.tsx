@@ -61,7 +61,7 @@ export default function Home() {
               <div className="bar" style={{ marginTop: 22 }}><div style={{ width: '64%' }} /></div>
               <div className="tx2" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginTop: 8 }}><span>64% juntado</span><span>faltam 4 meses</span></div>
               <div style={{ marginTop: 22, background: '#141A15', border: '1px solid var(--gline)', borderRadius: 16, padding: 14 }}><div className="mut" style={{ fontSize: 11 }}>Último Pix</div><div className="sg" style={{ fontSize: 24, fontWeight: 700, color: 'var(--g)' }}>+ R$ 50,00</div><div className="mut" style={{ fontSize: 11 }}>confirmado hoje</div></div>
-              <div style={{ marginTop: 14, background: 'var(--g)', color: '#0A0B0A', textAlign: 'center', fontWeight: 700, fontSize: 14, padding: 12, borderRadius: 12 }}>Depositar com Pix</div>
+              <Link href="/cadastro" style={{ display: 'block', marginTop: 14, background: 'var(--g)', color: '#0A0B0A', textAlign: 'center', fontWeight: 700, fontSize: 14, padding: 12, borderRadius: 12 }}>Depositar com Pix</Link>
             </div>
           </div>
         </div>
