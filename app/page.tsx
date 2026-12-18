@@ -50,6 +50,7 @@ export default function Home() {
           <p className="tx2" style={{ fontSize: 19, lineHeight: 1.55, margin: '0 0 32px', maxWidth: 540 }}>Escolha o modelo, trave o preço e deposite no seu ritmo, de R$ 5 em diante. Bateu 100%, o aparelho é seu.{c.spa_auth ? ' Ou bateu a metade do valor, você já pode ser contemplado no sorteio do mês.' : ''}</p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}><Link className="btn" style={{ fontSize: 17, padding: '18px 28px' }} href="/cadastro">Começar agora →</Link><Link className="btn o" style={{ fontSize: 17, padding: '18px 28px' }} href="/entrar">Já tenho conta</Link></div>
           <div className="mut" style={{ display: 'flex', gap: 26, marginTop: 34, flexWrap: 'wrap', fontSize: 14 }}><span>✓ Conta ativa na hora</span><span>✓ 7 dias para desistir</span><span>✓ Reembolso em dinheiro, não em crédito</span></div>
+          <p className="mut" style={{ fontSize: 12, marginTop: 14, opacity: .7 }}>* Todos os aparelhos são seminovos.</p>
         </div>
         <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', justifyContent: 'center', position: 'relative', height: 520 }}>
           <div style={{ position: 'absolute', width: 380, height: 380, borderRadius: '50%', background: 'radial-gradient(circle,rgba(59,255,138,.35),rgba(59,255,138,0) 70%)', top: 60 }} />
