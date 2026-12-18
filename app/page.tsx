@@ -35,7 +35,7 @@ export default function Home() {
       <div style={{ position: 'sticky', top: 0, zIndex: 20, background: 'rgba(10,11,10,.92)', backdropFilter: 'blur(8px)', borderBottom: '1px solid var(--line)' }}>
         <header className="wrap" style={{ paddingTop: 20, paddingBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
           <Logo />
-          <nav style={{ display: 'flex', gap: 28, fontSize: 15 }}><a href="#simular" className="tx2">Simular</a><a href="#como" className="tx2">Como funciona</a><a href="#garantias" className="tx2">Garantias</a><a href="#duvidas" className="tx2">Dúvidas</a></nav>
+          <nav className="hnav" style={{ display: 'flex', gap: 28, fontSize: 15 }}><a href="#simular" className="tx2">Simular</a><a href="#como" className="tx2">Como funciona</a><a href="#garantias" className="tx2">Garantias</a><a href="#duvidas" className="tx2">Dúvidas</a></nav>
           <div style={{ display: 'flex', gap: 10 }}><Link className="btn o" href="/entrar">Entrar</Link><Link className="btn" href="/cadastro">Criar conta grátis</Link></div>
         </header>
       </div>
@@ -43,16 +43,16 @@ export default function Home() {
         <div className="ticker" style={{ display: 'flex', gap: 28, padding: '11px 0', width: 'max-content' }}>{trustRow}{trustRow}</div>
       </div>
 
-      <section className="wrap" style={{ paddingTop: 56, paddingBottom: 64, display: 'flex', gap: 48, alignItems: 'center', flexWrap: 'wrap' }}>
+      <section className="wrap hero" style={{ paddingTop: 56, paddingBottom: 64, display: 'flex', gap: 48, alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 540px', minWidth: 0 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1px solid var(--gline)', background: 'var(--gbg)', color: 'var(--g)', fontSize: 13, fontWeight: 600, padding: '8px 14px', borderRadius: 999 }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--g)' }} />Pague por dia, por semana ou por mês · sem juros</div>
-          <h1 style={{ fontSize: 68, lineHeight: 1.02, margin: '22px 0 18px', letterSpacing: -1.5 }}>Cada Pix te deixa<br /><span style={{ color: 'var(--g)' }}>mais perto do seu iPhone.</span></h1>
+          <h1 className="hh1" style={{ fontSize: 68, lineHeight: 1.02, margin: '22px 0 18px', letterSpacing: -1.5 }}>Cada Pix te deixa<br /><span style={{ color: 'var(--g)' }}>mais perto do seu iPhone.</span></h1>
           <p className="tx2" style={{ fontSize: 19, lineHeight: 1.55, margin: '0 0 32px', maxWidth: 540 }}>Escolha o modelo, trave o preço e deposite no seu ritmo, de R$ 5 em diante. Bateu 100%, o aparelho é seu.{c.spa_auth ? ' Ou bateu a metade do valor, você já pode ser contemplado no sorteio do mês.' : ''}</p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}><Link className="btn" style={{ fontSize: 17, padding: '18px 28px' }} href="/cadastro">Começar agora →</Link><Link className="btn o" style={{ fontSize: 17, padding: '18px 28px' }} href="/entrar">Já tenho conta</Link></div>
           <div className="mut" style={{ display: 'flex', gap: 26, marginTop: 34, flexWrap: 'wrap', fontSize: 14 }}><span>✓ Conta ativa na hora</span><span>✓ 7 dias para desistir</span><span>✓ Reembolso em dinheiro, não em crédito</span></div>
           <p className="mut" style={{ fontSize: 12, marginTop: 14, opacity: .7 }}>* Todos os aparelhos são seminovos.</p>
         </div>
-        <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', justifyContent: 'center', position: 'relative', height: 520 }}>
+        <div className="hart" style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', justifyContent: 'center', position: 'relative', height: 520 }}>
           <div style={{ position: 'absolute', width: 380, height: 380, borderRadius: '50%', background: 'radial-gradient(circle,rgba(59,255,138,.35),rgba(59,255,138,0) 70%)', top: 60 }} />
           <img src="/img/iphone-18-vinho.webp" alt="iPhone 18 Pro" style={{ position: 'absolute', height: 380, left: 'calc(50% - 295px)', top: 70, transform: 'rotate(-6deg)', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6))' }} />
           <div style={{ position: 'relative', left: 70, width: 250, height: 510, borderRadius: 46, background: '#161916', border: '2px solid #2D332E', boxShadow: '0 40px 80px rgba(0,0,0,.6)', padding: 12 }}>
@@ -100,7 +100,7 @@ export default function Home() {
         <div className="card" style={{ borderRadius: 28, padding: 0, overflow: 'hidden' }}>
           <div style={{ padding: '28px 32px', borderBottom: '1px solid var(--line)' }}>
             <Step n={1} t="Escolha seu iPhone" />
-            <div style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fill,minmax(210px,1fr))", gap: 12 }}>
+            <div className="mgrid" style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fill,minmax(210px,1fr))", gap: 12 }}>
               {c.models.map((y) => {
                 const on = y.id === model.id
                 return (
@@ -185,7 +185,7 @@ export default function Home() {
       <section id="como" className="wrap" style={{ paddingBottom: 88 }}>
         <h2 style={{ fontSize: 44, margin: '0 0 8px', textAlign: 'center' }}>Como funciona?</h2>
         <p className="tx2" style={{ textAlign: 'center', margin: '0 0 32px', fontSize: 17 }}>Quatro passos, sem letra miúda.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 18 }}>
+        <div className="g4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 18 }}>
           {[['M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2', 'Escolha o modelo', 'O preço fica travado no seu contrato.'], ['M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', 'Pague no seu ritmo', 'Por dia, por semana ou por mês.'], ['M13 2 4 14h7l-1 8 9-12h-7z', 'Adiante quando quiser', 'A partir de R$ 5, o prazo encurta.'], ['M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3', 'Bateu 100%?', 'O iPhone é seu.']].map(([d, t, b]) => (
             <div key={t} className="card" style={{ padding: 28, textAlign: 'center' }}>
               <div style={{ width: 64, height: 64, borderRadius: 18, background: 'var(--g)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 18px' }}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0B0A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg></div>

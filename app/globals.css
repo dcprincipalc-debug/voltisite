@@ -49,3 +49,18 @@ label.l{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--
 
 .side a.logo{display:inline-flex;padding:0;border-radius:0;color:var(--tx)}
 .ghost-wm{position:fixed;left:240px;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(160px,22vw,380px);letter-spacing:.12em;color:#fff;opacity:.05;pointer-events:none;user-select:none;z-index:0;line-height:1;white-space:nowrap;overflow:hidden}
+
+@media (max-width:760px){
+.wrap{padding:0 18px}
+.hnav{display:none!important}
+header.wrap{padding-top:12px!important;padding-bottom:12px!important;gap:10px!important}
+header .btn{padding:9px 12px;font-size:13px;min-height:38px}
+.hero{padding-top:28px!important;padding-bottom:24px!important;gap:8px!important}
+.hh1{font-size:40px!important;letter-spacing:-1px!important}
+.wrap h2{font-size:30px!important}
+.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.g4 .card{padding:18px!important}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.hart{transform:scale(.7) translateX(48px);transform-origin:top center;margin-bottom:-150px}
+}
