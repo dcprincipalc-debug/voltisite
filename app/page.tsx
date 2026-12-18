@@ -53,11 +53,11 @@ export default function Home() {
         </div>
         <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', justifyContent: 'center', position: 'relative', height: 520 }}>
           <div style={{ position: 'absolute', width: 380, height: 380, borderRadius: '50%', background: 'radial-gradient(circle,rgba(59,255,138,.35),rgba(59,255,138,0) 70%)', top: 60 }} />
-          <img src="/img/iphone-titanio.webp" alt="" style={{ position: 'absolute', height: 440, left: 'calc(50% - 250px)', top: 50, transform: 'rotate(-8deg)', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6))' }} />
+          <img src="/img/iphone-roxo.webp" alt="" style={{ position: 'absolute', height: 440, left: 'calc(50% - 250px)', top: 50, transform: 'rotate(-8deg)', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6))' }} />
           <div style={{ position: 'relative', left: 70, width: 250, height: 510, borderRadius: 46, background: '#161916', border: '2px solid #2D332E', boxShadow: '0 40px 80px rgba(0,0,0,.6)', padding: 12 }}>
             <div style={{ width: '100%', height: '100%', borderRadius: 36, background: '#0D0F0D', position: 'relative', overflow: 'hidden', padding: '56px 18px 18px' }}>
               <div style={{ position: 'absolute', top: 14, left: '50%', transform: 'translateX(-50%)', width: 86, height: 26, borderRadius: 20, background: '#000' }} />
-              <div className="mut" style={{ fontSize: 12 }}>Meu objetivo</div><div className="sg" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>iPhone 16 Pro</div>
+              <div className="mut" style={{ fontSize: 12 }}>Meu objetivo</div><div className="sg" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>iPhone 18 Pro</div>
               <div className="bar" style={{ marginTop: 22 }}><div style={{ width: '64%' }} /></div>
               <div className="tx2" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginTop: 8 }}><span>64% juntado</span><span>faltam 4 meses</span></div>
               <div style={{ marginTop: 22, background: '#141A15', border: '1px solid var(--gline)', borderRadius: 16, padding: 14 }}><div className="mut" style={{ fontSize: 11 }}>Último Pix</div><div className="sg" style={{ fontSize: 24, fontWeight: 700, color: 'var(--g)' }}>+ R$ 50,00</div><div className="mut" style={{ fontSize: 11 }}>confirmado hoje</div></div>
