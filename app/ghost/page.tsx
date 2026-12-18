@@ -91,7 +91,8 @@ export default function Ghost() {
             {l}{k === 'pagamentos' && pendPays.length ? ` (${pendPays.length})` : k === 'reembolsos' && pendRef.length ? ` (${pendRef.length})` : k === 'entregas' && toDeliver.length ? ` (${toDeliver.length})` : ''}
           </a>
         ))}
-        <button className="btn o s" style={{ marginTop: 24, width: '100%' }} onClick={logout}>Sair</button>
+        <ClientLink toast={toast} />
+        <button className="btn o s" style={{ marginTop: 16, width: '100%' }} onClick={logout}>Sair</button>
       </aside>
       <main style={{ flex: 1, minWidth: 0, padding: 32, position: 'relative', zIndex: 1 }}>
         {tab === 'geral' ? (
@@ -312,6 +313,24 @@ function ModelEditor({ models, setModels }: { models: Model[]; setModels: (m: Mo
       {err ? <div className="err">{err}</div> : null}
       <button type="button" className="btn o" style={{ marginTop: 6 }} onClick={add}>+ Adicionar aparelho</button>
       <p className="mut" style={{ fontSize: 12, margin: '8px 0 0' }}>Depois de adicionar ou mudar, clique em Salvar lá embaixo. A ordem aqui é a ordem que aparece no site.</p>
+    </div>
+  )
+}
+
+function ClientLink({ toast }: { toast: (m: string) => void }) {
+  const [url, setUrl] = useState('')
+  useEffect(() => { setUrl(window.location.origin) }, [])
+  const msg = `Conheça a VOLTI: escolha seu iPhone, trave o preço e pague por dia, semana ou mês, sem juros. Crie sua conta grátis: ${url}/cadastro`
+  async function copy() { try { await navigator.clipboard.writeText(url) ; toast('Link copiado') } catch { toast('Copie o link manualmente') } }
+  return (
+    <div style={{ marginTop: 24, border: '1px solid var(--gline)', background: 'var(--gbg)', borderRadius: 14, padding: 14 }}>
+      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, color: 'var(--g)' }}>LINK PARA CLIENTES</div>
+      <div style={{ fontSize: 13, margin: '6px 0 10px', wordBreak: 'break-all' }}>{url.replace(/^https?:\/\//, '')}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <button className="btn s" onClick={copy}>Copiar link</button>
+        <a className="btn o s" style={{ textAlign: 'center' }} href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">Mandar no WhatsApp</a>
+        <a className="btn o s" style={{ textAlign: 'center' }} href="/" target="_blank" rel="noreferrer">Ver site do cliente</a>
+      </div>
     </div>
   )
 }
