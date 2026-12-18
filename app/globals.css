@@ -36,9 +36,9 @@ label.l{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--
 .modal .card{max-width:480px;width:100%;background:#101210}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--g);color:#0A0B0A;font-weight:700;padding:12px 20px;border-radius:12px;z-index:60}
 .err{color:var(--bad);font-size:14px;margin-top:10px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo i{width:32px;height:32px;border-radius:10px;background:var(--g);display:flex;align-items:center;justify-content:center}
-.logo b{font-family:'Space Grotesk',sans-serif;font-size:22px;letter-spacing:.5px}
+.logo{display:inline-flex;align-items:center;gap:.08em;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.12em;line-height:1}
+.logo span{display:block}
+.logo svg{margin:0 .04em 0 .02em}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .scroll{overflow-x:auto}
