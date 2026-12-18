@@ -14,7 +14,7 @@ export const Ring = ({ size = 22 }: { size?: number }) => (
     <circle cx="27" cy="27" r="21" fill="none" stroke="#3BFF8A" strokeWidth="9" strokeLinecap="round" strokeDasharray="100 132" transform="rotate(-90 27 27)" />
   </svg>
 )
-export const Logo = ({ size = 26 }: { size?: number }) => (
+export const Logo = ({ size = 32 }: { size?: number }) => (
   <Link href="/" className="logo" aria-label="VOLTI, página inicial" style={{ color: 'inherit', fontSize: size }}>
     <span>V</span><Ring size={Math.round(size * 0.86)} /><span>LTI</span>
   </Link>
