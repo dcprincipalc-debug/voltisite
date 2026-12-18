@@ -252,7 +252,7 @@ function toPrice(v: unknown) {
   return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0
 }
 
-const PHOTOS: [string, string][] = [['/img/iphone-azul.webp', 'Azul'], ['/img/iphone-titanio.webp', 'Titânio'], ['/img/iphone-preto.webp', 'Preto'], ['/img/iphone-roxo.webp', 'Roxo'], ['/img/iphone-18-vinho.webp', 'iPhone 18 Pro'], ['/img/iphone-15-pro-max.webp', 'iPhone 15 Pro Max'], ['/img/iphone-14-pro-max.webp', 'iPhone 14 Pro Max'], ['/img/iphone-16-pro-max.webp', 'iPhone 16 Pro Max']]
+const PHOTOS: [string, string][] = [['/img/iphone-azul.webp', 'Azul'], ['/img/iphone-titanio.webp', 'Titânio'], ['/img/iphone-preto.webp', 'Preto'], ['/img/iphone-roxo.webp', 'Roxo'], ['/img/iphone-18-vinho.webp', 'iPhone 18 Pro'], ['/img/iphone-15-pro-max.webp', 'iPhone 15 Pro Max'], ['/img/iphone-14-pro-max.webp', 'iPhone 14 Pro Max'], ['/img/iphone-16-pro-max.webp', 'iPhone 16 Pro Max'], ['/img/iphone-17-pro-max.webp', 'iPhone 17 Pro Max']]
 
 function ModelEditor({ models, setModels }: { models: Model[]; setModels: (m: Model[]) => void }) {
   const [busy, setBusy] = useState<string | null>(null)
