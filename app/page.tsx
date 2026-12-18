@@ -53,7 +53,7 @@ export default function Home() {
         </div>
         <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', justifyContent: 'center', position: 'relative', height: 520 }}>
           <div style={{ position: 'absolute', width: 380, height: 380, borderRadius: '50%', background: 'radial-gradient(circle,rgba(59,255,138,.35),rgba(59,255,138,0) 70%)', top: 60 }} />
-          <img src="/img/iphone-18-vinho.webp" alt="iPhone 18 Pro" style={{ position: 'absolute', height: 400, left: 'calc(50% - 340px)', top: 60, transform: 'rotate(-6deg)', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6))' }} />
+          <img src="/img/iphone-18-vinho.webp" alt="iPhone 18 Pro" style={{ position: 'absolute', height: 380, left: 'calc(50% - 295px)', top: 70, transform: 'rotate(-6deg)', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6))' }} />
           <div style={{ position: 'relative', left: 70, width: 250, height: 510, borderRadius: 46, background: '#161916', border: '2px solid #2D332E', boxShadow: '0 40px 80px rgba(0,0,0,.6)', padding: 12 }}>
             <div style={{ width: '100%', height: '100%', borderRadius: 36, background: '#0D0F0D', position: 'relative', overflow: 'hidden', padding: '56px 18px 18px' }}>
               <div style={{ position: 'absolute', top: 14, left: '50%', transform: 'translateX(-50%)', width: 86, height: 26, borderRadius: 20, background: '#000' }} />
