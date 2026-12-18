@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { sb } from '@/lib/supabase'
 import { Logo, Pill, useSettings, useToast } from '@/components/ui'
+import { GhostOverview } from '@/components/GhostOverview'
 import { PF, SIT, brl, dt, monthKey, planStats, type Model, type Payment, type Plan, type Sit } from '@/lib/plan'
 
 type Profile = { id: string; name: string; email: string; cpf: string; phone: string; city: string; uf: string; street: string; number: string; district: string; cep: string; role: string; created_at: string }
@@ -81,8 +82,9 @@ export default function Ghost() {
   const shown = rows.filter((r) => (filter === 'todos' || r.st.sit === filter) && (!search || (r.u?.name + ' ' + r.u?.email + ' ' + r.u?.cpf).toLowerCase().includes(search.toLowerCase())))
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside className="side" style={{ width: 240, borderRight: '1px solid var(--line)', padding: 20, flexShrink: 0 }}>
+    <div style={{ display: 'flex', minHeight: '100vh', position: 'relative' }}>
+      <div className="ghost-wm" aria-hidden="true">VOLTI</div>
+      <aside className="side" style={{ width: 240, borderRight: '1px solid var(--line)', padding: 20, flexShrink: 0, position: 'relative', zIndex: 1, background: 'rgba(10,11,10,.6)' }}>
         <Logo /><div className="mut" style={{ fontSize: 12, margin: '6px 0 24px', letterSpacing: 1 }}>PAINEL GHOST</div>
         {TABS.map(([k, l]) => (
           <a key={k} href="#" className={tab === k ? 'on' : ''} onClick={(e) => { e.preventDefault(); setTab(k) }}>
@@ -91,23 +93,15 @@ export default function Ghost() {
         ))}
         <button className="btn o s" style={{ marginTop: 24, width: '100%' }} onClick={logout}>Sair</button>
       </aside>
-      <main style={{ flex: 1, minWidth: 0, padding: 32 }}>
+      <main style={{ flex: 1, minWidth: 0, padding: 32, position: 'relative', zIndex: 1 }}>
         {tab === 'geral' ? (
           <>
-            <h1 style={{ fontSize: 30, margin: '0 0 20px' }}>Visão geral</h1>
-            <div className="kpi">
-              {[['Recebido no mês', brl(monthIn)], ['Recebido total', brl(conf.reduce((a, p) => a + Number(p.amount), 0))], ['Clientes', String(users.filter((u) => u.role !== 'ghost').length)], ['Planos ativos', String(plans.filter((p) => p.status === 'ativo').length)], ['A confirmar', String(pendPays.length)]].map(([a, b]) => (
-                <div key={a} className="card"><div className="mut" style={{ fontSize: 13 }}>{a}</div><div className="kv">{b}</div></div>
-              ))}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 20 }}>
+              <h1 style={{ fontSize: 30, margin: 0 }}>Visão geral</h1>
+              <span className="mut" style={{ fontSize: 13 }}>Atualiza sozinho a cada 20 s</span>
             </div>
-            <div className="kpi" style={{ marginTop: 14 }}>
-              {[['Em dia', count('em dia'), 'var(--g)'], ['Em atraso', count('atraso'), 'var(--warn)'], ['Pararam (60+ dias)', count('parou'), 'var(--tx2)'], ['Pediram reembolso', count('reembolso'), 'var(--bad)'], ['Quitados p/ entregar', toDeliver.length, '#7DB8FF']].map(([a, b, col]) => (
-                <button key={a as string} className="card" style={{ textAlign: 'left', color: 'var(--tx)' }} onClick={() => { setTab('clientes'); setFilter(a === 'Em dia' ? 'em dia' : a === 'Em atraso' ? 'atraso' : a === 'Pediram reembolso' ? 'reembolso' : a === 'Quitados p/ entregar' ? 'quitado' : 'parou') }}>
-                  <div className="mut" style={{ fontSize: 13 }}>{a}</div><div className="kv" style={{ color: col as string }}>{b}</div>
-                </button>
-              ))}
-            </div>
-            <div className="card" style={{ marginTop: 20 }}>
+            <GhostOverview rows={rows} pays={pays} refunds={refunds} users={users} settings={c} go={(t, f) => { setTab(t as Tab); if (f) setFilter(f) }} />
+            <div className="card" style={{ marginTop: 18 }}>
               <h2 style={{ fontSize: 18, margin: '0 0 8px' }}>Últimos pagamentos</h2>
               <PayTable list={pays.slice(0, 8)} uById={uById} onConfirm={(p) => upd('payments', p.id, { status: 'confirmado', confirmed_at: new Date().toISOString() }, 'Pagamento confirmado')} onReject={(p) => upd('payments', p.id, { status: 'recusado' }, 'Pagamento recusado')} />
             </div>
