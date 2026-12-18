@@ -172,5 +172,14 @@ create policy "draws: todos logados leem" on public.draws for select using (auth
 -- Inserções de planos, pagamentos, reembolsos e sorteios são feitas só pelo servidor
 -- (rotas /api com a chave service_role), que confere preço, valores e permissões.
 
+-- Permissões das tabelas (projetos novos do Supabase não liberam sozinhos).
+-- O RLS acima continua decidindo QUAIS linhas cada um vê.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.settings to anon;
+grant select on all tables in schema public to authenticated;
+grant update on public.settings, public.plans, public.payments, public.refunds to authenticated;
+grant all on all tables in schema public to service_role;
+grant execute on function public.is_ghost() to anon, authenticated, service_role;
+
 -- Para transformar sua conta em Ghost depois de se cadastrar no site:
 -- update public.profiles set role = 'ghost' where email = 'SEU-EMAIL-AQUI';

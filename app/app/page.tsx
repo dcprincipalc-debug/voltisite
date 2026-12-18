@@ -63,6 +63,7 @@ function Dashboard() {
 
   async function logout() { await sb().auth.signOut(); router.replace('/'); router.refresh() }
 
+  if (loaded && !me) return <div className="wrap" style={{ padding: 60 }}><p className="tx2">Não foi possível carregar sua conta agora. Atualize a página em instantes.</p></div>
   if (!loaded || !me) return <div className="wrap" style={{ padding: 60 }}><span className="mut">Carregando…</span></div>
 
   return (
