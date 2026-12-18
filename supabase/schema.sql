@@ -181,5 +181,12 @@ grant update on public.settings, public.plans, public.payments, public.refunds t
 grant all on all tables in schema public to service_role;
 grant execute on function public.is_ghost() to anon, authenticated, service_role;
 
+-- Fotos dos aparelhos (o Ghost envia pelo painel)
+insert into storage.buckets (id, name, public) values ('fotos', 'fotos', true) on conflict (id) do nothing;
+drop policy if exists "fotos: ghost envia" on storage.objects;
+create policy "fotos: ghost envia" on storage.objects for insert to authenticated with check (bucket_id = 'fotos' and public.is_ghost());
+drop policy if exists "fotos: ghost troca" on storage.objects;
+create policy "fotos: ghost troca" on storage.objects for update to authenticated using (bucket_id = 'fotos' and public.is_ghost());
+
 -- Para transformar sua conta em Ghost depois de se cadastrar no site:
 -- update public.profiles set role = 'ghost' where email = 'SEU-EMAIL-AQUI';

@@ -223,7 +223,10 @@ function Config({ c, onSaved }: { c: ReturnType<typeof useSettings>['settings'];
   useEffect(() => { setV({ pix_key: c.pix_key, pix_name: c.pix_name, cancel_fee_pct: String(c.cancel_fee_pct), delivery_days: String(c.delivery_days), spa_auth: c.spa_auth }); setModels(c.models) }, [c])
   async function save() {
     setErr('')
-    const { error } = await sb().from('settings').update({ pix_key: v.pix_key.trim(), pix_name: v.pix_name.trim(), cancel_fee_pct: Number(v.cancel_fee_pct) || 0, delivery_days: Number(v.delivery_days) || 5, spa_auth: v.spa_auth.trim(), models: models.map((m) => ({ ...m, price: Number(m.price) || 0 })) }).eq('id', 1)
+    const clean = models.map((m) => ({ ...m, name: m.name.trim(), price: toPrice(m.price) }))
+    if (!clean.length) return setErr('Deixe pelo menos um aparelho.')
+    if (clean.some((m) => !m.name || !(m.price > 0))) return setErr('Todo aparelho precisa de nome e preço maior que zero.')
+    const { error } = await sb().from('settings').update({ pix_key: v.pix_key.trim(), pix_name: v.pix_name.trim(), cancel_fee_pct: Number(v.cancel_fee_pct) || 0, delivery_days: Number(v.delivery_days) || 5, spa_auth: v.spa_auth.trim(), models: clean }).eq('id', 1)
     if (error) setErr(error.message); else onSaved()
   }
   const f = (k: keyof typeof v, label: string, hint?: string) => (
@@ -240,15 +243,81 @@ function Config({ c, onSaved }: { c: ReturnType<typeof useSettings>['settings'];
       <div className="card" style={{ marginTop: 16 }}>
         <h2 style={{ fontSize: 18, margin: '0 0 10px' }}>Modelos e preços</h2>
         <p className="mut" style={{ fontSize: 13, marginTop: 0 }}>Mudar o preço vale só para planos novos. Quem já tem plano fica com o preço travado.</p>
-        {models.map((m, i) => (
-          <div key={m.id} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)', gap: 10, marginBottom: 10 }}>
-            <input className="f" aria-label="Nome do modelo" value={m.name} onChange={(e) => setModels(models.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
-            <input className="f" aria-label="Preço" inputMode="decimal" value={String(m.price)} onChange={(e) => setModels(models.map((x, j) => (j === i ? { ...x, price: e.target.value as unknown as number } : x)))} />
-          </div>
-        ))}
+        <ModelEditor models={models} setModels={setModels} />
       </div>
       {err ? <div className="err">{err}</div> : null}
       <button className="btn" style={{ marginTop: 16 }} onClick={save}>Salvar</button>
+    </div>
+  )
+}
+
+function toPrice(v: unknown) {
+  const t = String(v ?? '').trim()
+  const n = Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t)
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0
+}
+
+const PHOTOS: [string, string][] = [['/img/iphone-azul.webp', 'Azul'], ['/img/iphone-titanio.webp', 'Titânio'], ['/img/iphone-preto.webp', 'Preto']]
+
+function ModelEditor({ models, setModels }: { models: Model[]; setModels: (m: Model[]) => void }) {
+  const [busy, setBusy] = useState<string | null>(null)
+  const [err, setErr] = useState('')
+  const set = (i: number, patch: Partial<Model>) => setModels(models.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+  function add() {
+    setModels([...models, { id: 'm' + Date.now().toString(36), name: '', price: 0, photo: PHOTOS[0][0] }])
+  }
+  function remove(i: number) {
+    if (models.length <= 1) { setErr('Deixe pelo menos um aparelho.'); return }
+    if (!confirm(`Tirar "${models[i].name || 'este aparelho'}" do site? Quem já tem plano dele continua normal.`)) return
+    setModels(models.filter((_, j) => j !== i))
+  }
+  function move(i: number, d: number) {
+    const j = i + d; if (j < 0 || j >= models.length) return
+    const n = [...models]; [n[i], n[j]] = [n[j], n[i]]; setModels(n)
+  }
+  async function upload(i: number, file?: File) {
+    if (!file) return
+    setErr('')
+    if (file.size > 3 * 1024 * 1024) { setErr('A foto precisa ter até 3 MB.'); return }
+    setBusy(models[i].id)
+    const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '')
+    const path = `${models[i].id}-${Date.now()}.${ext}`
+    const { error } = await sb().storage.from('fotos').upload(path, file, { upsert: true, contentType: file.type })
+    setBusy(null)
+    if (error) { setErr('Não consegui enviar a foto: ' + error.message); return }
+    set(i, { photo: sb().storage.from('fotos').getPublicUrl(path).data.publicUrl })
+  }
+  return (
+    <div>
+      {models.map((m, i) => (
+        <div key={m.id} style={{ display: 'flex', gap: 14, alignItems: 'center', border: '1px solid var(--line)', borderRadius: 14, padding: 12, marginBottom: 10 }}>
+          <div style={{ width: 64, height: 80, background: '#151815', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            {m.photo ? <img src={m.photo} alt="" style={{ maxHeight: 72, maxWidth: 56 }} /> : <span className="mut" style={{ fontSize: 11 }}>sem foto</span>}
+          </div>
+          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)', gap: 8 }}>
+              <input className="f" aria-label="Nome do aparelho" placeholder="Ex.: iPhone 17 · 256 GB" value={m.name} onChange={(e) => set(i, { name: e.target.value })} />
+              <input className="f" aria-label="Preço em reais" placeholder="Preço (R$)" inputMode="decimal" value={m.price ? String(m.price) : ''} onChange={(e) => set(i, { price: e.target.value.replace(/[^\d,.]/g, '') as unknown as number })} />
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 13 }}>
+              <span className="mut">Foto:</span>
+              {PHOTOS.map(([src, l]) => <button key={src} type="button" className={'chip' + (m.photo === src ? ' on' : '')} style={{ padding: '5px 10px', minHeight: 30, fontSize: 12 }} onClick={() => set(i, { photo: src })}>{l}</button>)}
+              <label className="chip" style={{ padding: '5px 10px', minHeight: 30, fontSize: 12, cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
+                {busy === m.id ? 'Enviando…' : 'Enviar foto do computador'}
+                <input type="file" accept="image/png,image/jpeg,image/webp" style={{ display: 'none' }} onChange={(e) => upload(i, e.target.files?.[0])} />
+              </label>
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <button type="button" className="btn o s" aria-label="Subir" onClick={() => move(i, -1)} disabled={i === 0}>↑</button>
+            <button type="button" className="btn o s" aria-label="Descer" onClick={() => move(i, 1)} disabled={i === models.length - 1}>↓</button>
+          </div>
+          <button type="button" className="btn d s" onClick={() => remove(i)}>Remover</button>
+        </div>
+      ))}
+      {err ? <div className="err">{err}</div> : null}
+      <button type="button" className="btn o" style={{ marginTop: 6 }} onClick={add}>+ Adicionar aparelho</button>
+      <p className="mut" style={{ fontSize: 12, margin: '8px 0 0' }}>Depois de adicionar ou mudar, clique em Salvar lá embaixo. A ordem aqui é a ordem que aparece no site.</p>
     </div>
   )
 }

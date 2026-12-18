@@ -99,7 +99,7 @@ export default function Home() {
         <div className="card" style={{ borderRadius: 28, padding: 0, overflow: 'hidden' }}>
           <div style={{ padding: '28px 32px', borderBottom: '1px solid var(--line)' }}>
             <Step n={1} t="Escolha seu iPhone" />
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${c.models.length},minmax(0,1fr))`, gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fill,minmax(210px,1fr))", gap: 12 }}>
               {c.models.map((y) => {
                 const on = y.id === model.id
                 return (

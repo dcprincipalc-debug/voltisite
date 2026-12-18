@@ -108,7 +108,7 @@ function PlanPicker({ c, onDone, initial }: { c: Settings; onDone: (m: string) =
     <div>
       <h1 style={{ fontSize: 36, margin: '0 0 6px' }}>Escolha seu plano</h1>
       <p className="tx2" style={{ margin: '0 0 24px' }}>O preço fica travado assim que você confirmar.</p>
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${c.models.length},minmax(0,1fr))`, gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fill,minmax(210px,1fr))", gap: 12 }}>
         {c.models.map((y) => (
           <button key={y.id} onClick={() => setM(y.id)} style={{ background: y.id === m ? 'var(--gbg)' : 'var(--card)', border: y.id === m ? '2px solid var(--g)' : '1px solid var(--line2)', borderRadius: 18, padding: 16, textAlign: 'left', color: 'var(--tx)' }}>
             {y.photo ? <img src={y.photo} alt="" style={{ height: 100, display: 'block', margin: '0 auto 10px' }} /> : null}
